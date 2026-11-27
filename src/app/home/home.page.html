@@ -130,6 +130,11 @@
         <!-- Dentro de cada columna, renderizamos nuestro componente de pelicula -->
         <app-pelicula-item [pelicula]="pelicula"></app-pelicula-item>
 
+        <ion-button fill="clear" color="danger" size="small" expand="block"
+          (click)="confirmarBorrado(pelicula)">
+          Eliminar
+        </ion-button>
+
       </ion-col>
     </ion-row>
   </ion-grid>
