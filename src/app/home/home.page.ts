@@ -152,7 +152,11 @@ export class HomePage implements OnInit {
     imagen: ''
   };
 
-  agregarPelicula() {
+  async agregarPelicula() {
+    const tieneGenero = Array.isArray(this.nuevaPelicula.genero)
+      ? this.nuevaPelicula.genero.length > 0
+      : !!this.nuevaPelicula.genero;
+
     // Exigimos que el usuario haya rellenado título, año y género
     if (!this.nuevaPelicula.titulo.trim() || !this.nuevaPelicula.anio || !this.nuevaPelicula.genero) {
       return;
@@ -171,6 +175,9 @@ export class HomePage implements OnInit {
     // Insertamos la nueva película al principio del catálogo
     this.listaDePeliculas.unshift(peliculaACrear);
 
+    // Mostramos Toast de confirmación
+    await this.mostrarToast(`"${peliculaACrear.titulo}" añadida al catálogo`);
+
     // Vaciamos todo el formulario de nuevo tras guardar
     this.nuevaPelicula = {
       id: 0,
@@ -181,11 +188,13 @@ export class HomePage implements OnInit {
       alquilada: false,
       imagen: ''
     };
+
+    this.cdr.detectChanges();
   }
 
   constructor(
     private toastController: ToastController,
-    private alertController: AlertController, 
+    private alertController: AlertController,
     private modalController: ModalController,
     private cdr: ChangeDetectorRef
   ) {
