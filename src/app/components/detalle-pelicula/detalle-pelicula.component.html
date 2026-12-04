@@ -1,0 +1,26 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>{{ pelicula.titulo }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrar()">Cerrar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding ion-text-center">
+  <img [src]="pelicula.imagen" [alt]="pelicula.titulo" style="max-height: 320px; border-radius: 12px; margin-bottom: 16px;">
+  
+  <h2>{{ pelicula.titulo }} ({{ pelicula['año']}})</h2>
+  <p><strong>Director:</strong> {{ pelicula.director }}</p>
+  <p><strong>Género:</strong> {{ pelicula.genero }}</p>
+
+  <div class="ion-margin-vertical">
+    <ion-badge [color]="pelicula.alquilada ? 'danger' : 'success'">
+      {{ pelicula.alquilada ? 'Alquilada' : 'Disponible' }}
+    </ion-badge>
+  </div>
+
+  <ion-button expand="block" [color]="pelicula.alquilada ? 'success' : 'warning'" (click)="alternarAlquiler()">
+    {{ pelicula.alquilada ? 'Marcar como Devuelta' : 'Alquilar Película' }}
+  </ion-button>
+</ion-content>

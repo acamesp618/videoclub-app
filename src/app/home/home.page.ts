@@ -1,6 +1,6 @@
 import { RouterLink } from '@angular/router';
-import { Component } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonInput, IonButtons, IonIcon, IonCard, IonSelect, IonSelectOption, IonCheckbox } from '@ionic/angular';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonInput, IonButtons, IonIcon, IonSelect, IonSelectOption, IonCheckbox, ToastController, AlertController, ModalController, IonSkeletonText, IonCard, IonCardHeader, IonCardContent } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { settingsOutline } from 'ionicons/icons';
 import { Pelicula } from '../interfaces/pelicula';
@@ -11,18 +11,22 @@ import {
 } from '@ionic/angular';
 import { filmOutline } from 'ionicons/icons';
 import { FormsModule } from '@angular/forms';
+import { DetallePeliculaComponent } from '../components/detalle-pelicula/detalle-pelicula.component';
 
 
 @Component({
   selector: 'app-home',
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
-  imports: [IonCard, RouterLink, IonHeader, IonToolbar, IonTitle, IonContent,
+  imports: [RouterLink, IonHeader, IonToolbar, IonTitle, IonContent,
     IonGrid, IonRow, IonCol, IonButtons, IonIcon, CommonModule,
     PeliculaItemComponent, IonButton, FormsModule, IonList, IonItem,
-    IonInput, IonSelect, IonSelectOption, IonCheckbox],
+    IonInput, IonSelect, IonSelectOption, IonCheckbox, IonSkeletonText, IonCard, IonCardHeader, IonCardContent],
 })
-export class HomePage {
+export class HomePage implements OnInit {
+
+  cargando: boolean = true;
+  esqueletos = Array(8);
 
   listaDePeliculas: Pelicula[] = [
     { id: 1, titulo: "Interestelar", director: "Christopher Nolan", año: 2014, genero: "Ciencia ficción", alquilada: false, imagen: "https://www.themoviedb.org/t/p/w600_and_h900_face/d1QKiYtceF3GDtxvTFXFAqwwah9.jpg" },
@@ -179,8 +183,70 @@ export class HomePage {
     };
   }
 
-  constructor() {
+  constructor(
+    private toastController: ToastController,
+    private alertController: AlertController, 
+    private modalController: ModalController,
+    private cdr: ChangeDetectorRef
+  ) {
+
     // Registramos el icono de ajustes que vamos a usar en la vista
     addIcons({ settingsOutline, filmOutline });
+  }
+
+  ngOnInit(): void {
+    setTimeout(() => {
+      this.cargando = false;
+      this.cdr.detectChanges();
+    }, 2000);
+  }
+
+  async mostrarToast(mensaje: string, color: string = 'success') {
+    const toast = await this.toastController.create({
+      message: mensaje,
+      duration: 2000,
+      position: 'bottom',
+      color: color
+    });
+    await toast.present();
+  }
+
+  async confirmarBorrado(pelicula: Pelicula) {
+    const alert = await this.alertController.create({
+      header: 'Eliminar película',
+      message: `¿Seguro que quieres borrar "${pelicula.titulo}" del catálogo?`,
+      buttons: [
+        {
+          text: 'Cancelar',
+          role: 'cancel'
+        },
+        {
+          text: 'Eliminar',
+          role: 'confirm',
+          handler: async () => {
+            this.listaDePeliculas = this.listaDePeliculas.filter(p => p.id !== pelicula.id);
+            await this.mostrarToast(`"${pelicula.titulo}" eliminada`, 'danger');
+          }
+        }
+      ]
+    });
+
+    await alert.present();
+  }
+
+  async verDetalle(pelicula: Pelicula) {
+    const modal = await this.modalController.create({
+      component: DetallePeliculaComponent,
+      componentProps: {
+        pelicula: pelicula
+      }
+    });
+
+    await modal.present();
+
+    const { data, role } = await modal.onDidDismiss();
+    if (role === 'confirm' && data?.actualizada) {
+      await this.mostrarToast(`Estado de "${pelicula.titulo}" actualizado`, 'primary');
+    }
   }
 }
