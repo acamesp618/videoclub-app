@@ -147,7 +147,11 @@
       <ion-col *ngFor="let pelicula of listaDePeliculas" size="6" size-md="4" size-lg="3">
         <!-- Al pulsar en la tarjeta abrimos el modal con su ficha -->
         <div (click)="verDetalle(pelicula)" style="cursor: pointer;">
-          <app-pelicula-item [pelicula]="pelicula"></app-pelicula-item>
+          <app-pelicula-item 
+          [pelicula]="pelicula"
+          (onBorrar)="confirmarBorrado($event)"
+          (onCambiarAlquiler)="alternarAlquilerRapido($event)">
+          </app-pelicula-item>
         </div>
 
         <ion-button fill="clear" color="danger" size="small" expand="block"
