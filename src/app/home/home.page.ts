@@ -258,4 +258,11 @@ export class HomePage implements OnInit {
       await this.mostrarToast(`Estado de "${pelicula.titulo}" actualizado`, 'primary');
     }
   }
+
+  async alternarAlquilerRapido(pelicula: Pelicula) {
+    pelicula.alquilada = !pelicula.alquilada;
+    const estado = pelicula.alquilada ? 'alquilada' : 'disponible';
+    await this.mostrarToast(`"${pelicula.titulo}" marcada como ${estado}`, 'primary');
+    this.cdr.detectChanges();
+  }
 }
