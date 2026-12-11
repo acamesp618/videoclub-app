@@ -108,6 +108,7 @@
   </ion-list>
 
   <ion-button
+    #btnAnadir
     expand="block"
     (click)="agregarPelicula()"
     [disabled]="!nuevaPelicula.titulo.trim() || !nuevaPelicula.anio || nuevaPelicula.genero.length === 0"
@@ -136,7 +137,7 @@
   </ion-grid>
 
   <!-- ESTADO 2: CATÁLOGO REAL CARGADO -->
-  <ion-grid *ngIf="!cargando">
+  <ion-grid *ngIf="!cargando" #catalogoGrid>
     <ion-row>
       <!-- 
       - Por cada 'pelicula' en 'listaDePeliculas', crea una columna (<ion-col>).

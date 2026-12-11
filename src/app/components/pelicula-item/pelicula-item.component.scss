@@ -4,23 +4,31 @@ ion-card {
   overflow: hidden;
   transition: all 0.2s ease-in-out;
   touch-action: pan-y; //Permite scroll vertical pero deja el horizontal libre para nuestro gesto
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
 
-  .portada-pelicula {
-    width: 100%;
-    aspect-ratio: 2 / 3; /* Proporción estandar de poster de cine */
-    object-fit: cover; /* Ajusta la imagen sin deformarla */
-    display: block;
-    pointer-events: none; //El raton atraviesa la imagen y toca directamente el ion-card
-    user-select: none;
-    -webkit-user-drag: none;
-  }
+ion-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
 
-  ion-item {
-    --background: transparent;
-  }
+.portada-pelicula {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  /* Proporción estandar de poster de cine */
+  object-fit: cover;
+  /* Ajusta la imagen sin deformarla */
+  display: block;
+  pointer-events: none; //El raton atraviesa la imagen y toca directamente el ion-card
+  user-select: none;
+  -webkit-user-drag: none;
+}
 
-  &.alquilada {
-    --background: #ecfdf5;
-    border: 1px solid var(--ion-color-success);
-  }
+ion-item {
+  --background: transparent;
+}
+
+&.alquilada {
+  --background: #ecfdf5;
+  border: 1px solid var(--ion-color-success);
 }

@@ -1,6 +1,6 @@
 import { RouterLink } from '@angular/router';
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonInput, IonButtons, IonIcon, IonSelect, IonSelectOption, IonCheckbox, ToastController, AlertController, ModalController, IonSkeletonText, IonCard, IonCardHeader, IonCardContent } from '@ionic/angular';
+import { Component, OnInit, ChangeDetectorRef, AfterViewInit, ViewChild, ElementRef } from '@angular/core';
+import { IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonInput, IonButtons, IonIcon, IonSelect, IonSelectOption, IonCheckbox, ToastController, AlertController, ModalController, IonSkeletonText, IonCard, IonCardHeader, IonCardContent, AnimationController, Animation } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { settingsOutline } from 'ionicons/icons';
 import { Pelicula } from '../interfaces/pelicula';
@@ -23,10 +23,14 @@ import { DetallePeliculaComponent } from '../components/detalle-pelicula/detalle
     PeliculaItemComponent, IonButton, FormsModule, IonList, IonItem,
     IonInput, IonSelect, IonSelectOption, IonCheckbox, IonSkeletonText, IonCard, IonCardHeader, IonCardContent],
 })
-export class HomePage implements OnInit {
+export class HomePage implements OnInit, AfterViewInit {
 
   cargando: boolean = true;
   esqueletos = Array(8);
+
+  // Referencias a los elementos que vamos a animar
+  @ViewChild('btnAnadir', { read: ElementRef }) btnAnadir!: ElementRef;
+  @ViewChild('catalogoGrid', { read: ElementRef }) catalogoGrid?: ElementRef;
 
   listaDePeliculas: Pelicula[] = [
     { id: 1, titulo: "Interestelar", director: "Christopher Nolan", año: 2014, genero: "Ciencia ficción", alquilada: false, imagen: "https://www.themoviedb.org/t/p/w600_and_h900_face/d1QKiYtceF3GDtxvTFXFAqwwah9.jpg" },
@@ -196,6 +200,7 @@ export class HomePage implements OnInit {
     private toastController: ToastController,
     private alertController: AlertController,
     private modalController: ModalController,
+    private animationCtrl: AnimationController,
     private cdr: ChangeDetectorRef
   ) {
 
@@ -203,10 +208,35 @@ export class HomePage implements OnInit {
     addIcons({ settingsOutline, filmOutline });
   }
 
+  ngAfterViewInit(): void {
+    const animacionBoton: Animation = this.animationCtrl
+      .create()
+      .addElement(this.btnAnadir.nativeElement)
+      .duration(700)
+      .easing('ease-out')
+      .fromTo('transform', 'transtaleY(30px)', 'translateY(0px)')
+      .fromTo('opacity', '0', '1');
+
+      animacionBoton.play();
+  }
+
   ngOnInit(): void {
     setTimeout(() => {
       this.cargando = false;
       this.cdr.detectChanges();
+
+      //Animacion de entrada
+      if (this.catalogoGrid) {
+        const animacionCatalogo: Animation = this.animationCtrl
+          .create()
+          .addElement(this.catalogoGrid.nativeElement)
+          .duration(600)
+          .easing('ease-out')
+          .fromTo('transform', 'translateY(25px)', 'translateY(0px)')
+          .fromTo('opacity', '0', '1');
+
+          animacionCatalogo.play();
+      }
     }, 2000);
   }
 
