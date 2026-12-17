@@ -138,22 +138,19 @@
 
   <!-- ESTADO 2: CATÁLOGO REAL CARGADO -->
   <ion-grid *ngIf="!cargando" #catalogoGrid>
-    <ion-row>
-      <!-- 
-      - Por cada 'pelicula' en 'listaDePeliculas', crea una columna (<ion-col>).
-      - En móvil (xs), cada columna ocupa 6/12 (mitad de pantalla -> 2 columnas por fila).
-      - En tablets (md), cada columna ocupa 4/12 (un tercio -> 3 columnas por fila).
-      - En escritorio (lg), cada columna ocupa 3/12 (un cuarto -> 4 columnas por fila).
-      -->
-      <ion-col *ngFor="let pelicula of listaDePeliculas" size="6" size-md="4" size-lg="3">
-        <!-- Al pulsar en la tarjeta abrimos el modal con su ficha -->
-        <div (click)="verDetalle(pelicula)" style="cursor: pointer;">
-          <app-pelicula-item 
+    <ion-row class="ion-align-items-stretch">
+      <ion-col 
+        *ngFor="let pelicula of listaDePeliculas" 
+        size="6" size-md="4" size-lg="3"
+        class="ion-justify-content-between ion-align-items-stretch"
+        style="display: flex; flex-direction: column;">
+        
+        <app-pelicula-item 
           [pelicula]="pelicula"
+          (onVerDetalle)="verDetalle($event)"
           (onBorrar)="confirmarBorrado($event)"
           (onCambiarAlquiler)="alternarAlquilerRapido($event)">
-          </app-pelicula-item>
-        </div>
+        </app-pelicula-item>
 
         <ion-button fill="clear" color="danger" size="small" expand="block"
           (click)="confirmarBorrado(pelicula)">
