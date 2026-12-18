@@ -1,15 +1,17 @@
 import { RouterLink } from '@angular/router';
 import { Component, OnInit, ChangeDetectorRef, AfterViewInit, ViewChild, ElementRef } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonInput, IonButtons, IonIcon, IonSelect, IonSelectOption, IonCheckbox, ToastController, AlertController, ModalController, IonSkeletonText, IonCard, IonCardHeader, IonCardContent, AnimationController, Animation } from '@ionic/angular';
+import {
+  IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonInput,
+  IonButtons, IonIcon, IonSelect, IonSelectOption, IonCheckbox,
+  ToastController, AlertController, ModalController,
+  IonSkeletonText, IonCard, IonCardHeader, IonCardContent,
+  AnimationController, Animation, IonGrid, IonRow, IonCol, IonButton
+} from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { settingsOutline } from 'ionicons/icons';
+import { settingsOutline, filmOutline } from 'ionicons/icons';
 import { Pelicula } from '../interfaces/pelicula';
 import { PeliculaItemComponent } from '../components/pelicula-item/pelicula-item.component';
 import { CommonModule } from '@angular/common';
-import {
-  IonGrid, IonRow, IonCol, IonButton
-} from '@ionic/angular';
-import { filmOutline } from 'ionicons/icons';
 import { FormsModule } from '@angular/forms';
 import { DetallePeliculaComponent } from '../components/detalle-pelicula/detalle-pelicula.component';
 
@@ -18,10 +20,13 @@ import { DetallePeliculaComponent } from '../components/detalle-pelicula/detalle
   selector: 'app-home',
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
-  imports: [RouterLink, IonHeader, IonToolbar, IonTitle, IonContent,
+  imports: [
+    RouterLink, IonHeader, IonToolbar, IonTitle, IonContent,
     IonGrid, IonRow, IonCol, IonButtons, IonIcon, CommonModule,
     PeliculaItemComponent, IonButton, FormsModule, IonList, IonItem,
-    IonInput, IonSelect, IonSelectOption, IonCheckbox, IonSkeletonText, IonCard, IonCardHeader, IonCardContent],
+    IonInput, IonSelect, IonSelectOption, IonCheckbox,
+    IonSkeletonText, IonCard, IonCardHeader, IonCardContent
+  ],
 })
 export class HomePage implements OnInit, AfterViewInit {
 
@@ -87,62 +92,6 @@ export class HomePage implements OnInit, AfterViewInit {
     { id: 48, titulo: "Scream", director: "Wes Craven", año: 1996, genero: "Terror", alquilada: false, imagen: "https://www.themoviedb.org/t/p/w600_and_h900_face/hXTEjFQ7weO9XreNgS3SXvX7U11.jpg" },
     { id: 49, titulo: "Alien, el octavo pasajero", director: "Ridley Scott", año: 1979, genero: "Terror", alquilada: true, imagen: "https://www.themoviedb.org/t/p/w600_and_h900_face/pZ9cAe5FxexJjpCaeiETbXzz3Fs.jpg" },
     { id: 50, titulo: "Terminator", director: "James Cameron", año: 1984, genero: "Ciencia ficción", alquilada: false, imagen: "https://www.themoviedb.org/t/p/w600_and_h900_face/9KI49SBnwAOzGcMw1onIki7vd2.jpg" },
-
-    /*
-    { id: 51, titulo: "Terminator 2: El juicio final", director: "James Cameron", año: 1991, genero: "Ciencia ficción", alquilada: true },
-    { id: 52, titulo: "Blade Runner", director: "Ridley Scott", año: 1982, genero: "Ciencia ficción", alquilada: false },
-    { id: 53, titulo: "Dune", director: "Denis Villeneuve", año: 2021, genero: "Ciencia ficción", alquilada: false },
-    { id: 54, titulo: "Dune: Parte Dos", director: "Denis Villeneuve", año: 2024, genero: "Ciencia ficción", alquilada: true },
-    { id: 55, titulo: "Mad Max: Fury Road", director: "George Miller", año: 2015, genero: "Acción", alquilada: false },
-    { id: 56, titulo: "Top Gun", director: "Tony Scott", año: 1986, genero: "Acción", alquilada: true },
-    { id: 57, titulo: "Top Gun: Maverick", director: "Joseph Kosinski", año: 2022, genero: "Acción", alquilada: false },
-    { id: 58, titulo: "Rocky", director: "John G. Avildsen", año: 1976, genero: "Drama", alquilada: false },
-    { id: 59, titulo: "Rocky II", director: "Sylvester Stallone", año: 1979, genero: "Drama", alquilada: true },
-    { id: 60, titulo: "Creed", director: "Ryan Coogler", año: 2015, genero: "Drama", alquilada: false },
-
-    { id: 61, titulo: "Toy Story", director: "John Lasseter", año: 1995, genero: "Animación", alquilada: true },
-    { id: 62, titulo: "Toy Story 2", director: "John Lasseter", año: 1999, genero: "Animación", alquilada: false },
-    { id: 63, titulo: "Toy Story 3", director: "Lee Unkrich", año: 2010, genero: "Animación", alquilada: false },
-    { id: 64, titulo: "Buscando a Nemo", director: "Andrew Stanton", año: 2003, genero: "Animación", alquilada: true },
-    { id: 65, titulo: "Los Increíbles", director: "Brad Bird", año: 2004, genero: "Animación", alquilada: false },
-    { id: 66, titulo: "Up", director: "Pete Docter", año: 2009, genero: "Animación", alquilada: true },
-    { id: 67, titulo: "Wall-E", director: "Andrew Stanton", año: 2008, genero: "Animación", alquilada: false },
-    { id: 68, titulo: "Coco", director: "Lee Unkrich", año: 2017, genero: "Animación", alquilada: false },
-    { id: 69, titulo: "Shrek", director: "Andrew Adamson", año: 2001, genero: "Animación", alquilada: true },
-    { id: 70, titulo: "El Rey León", director: "Roger Allers, Rob Minkoff", año: 1994, genero: "Animación", alquilada: false },
-
-    { id: 71, titulo: "Frozen", director: "Chris Buck, Jennifer Lee", año: 2013, genero: "Animación", alquilada: true },
-    { id: 72, titulo: "Vaiana", director: "Ron Clements, John Musker", año: 2016, genero: "Animación", alquilada: false },
-    { id: 73, titulo: "Aladdin", director: "Ron Clements, John Musker", año: 1992, genero: "Animación", alquilada: false },
-    { id: 74, titulo: "Mulan", director: "Tony Bancroft, Barry Cook", año: 1998, genero: "Animación", alquilada: true },
-    { id: 75, titulo: "La Bella y la Bestia", director: "Gary Trousdale, Kirk Wise", año: 1991, genero: "Animación", alquilada: false },
-    { id: 76, titulo: "Pretty Woman", director: "Garry Marshall", año: 1990, genero: "Romance", alquilada: true },
-    { id: 77, titulo: "Grease", director: "Randal Kleiser", año: 1978, genero: "Musical", alquilada: false },
-    { id: 78, titulo: "La La Land", director: "Damien Chazelle", año: 2016, genero: "Musical", alquilada: true },
-    { id: 79, titulo: "Mamma Mia!", director: "Phyllida Lloyd", año: 2008, genero: "Musical", alquilada: false },
-    { id: 80, titulo: "Bohemian Rhapsody", director: "Bryan Singer", año: 2018, genero: "Musical", alquilada: true },
-
-    { id: 81, titulo: "El silencio de los corderos", director: "Jonathan Demme", año: 1991, genero: "Thriller", alquilada: false },
-    { id: 82, titulo: "Seven", director: "David Fincher", año: 1995, genero: "Thriller", alquilada: true },
-    { id: 83, titulo: "Origen", director: "Christopher Nolan", año: 2010, genero: "Ciencia ficción", alquilada: false },
-    { id: 84, titulo: "Memento", director: "Christopher Nolan", año: 2000, genero: "Thriller", alquilada: true },
-    { id: 85, titulo: "Pulp Fiction", director: "Quentin Tarantino", año: 1994, genero: "Crimen", alquilada: false },
-    { id: 86, titulo: "Kill Bill", director: "Quentin Tarantino", año: 2003, genero: "Acción", alquilada: true },
-    { id: 87, titulo: "Django desencadenado", director: "Quentin Tarantino", año: 2012, genero: "Western", alquilada: false },
-    { id: 88, titulo: "Érase una vez en Hollywood", director: "Quentin Tarantino", año: 2019, genero: "Comedia", alquilada: false },
-    { id: 89, titulo: "El bueno, el feo y el malo", director: "Sergio Leone", año: 1966, genero: "Western", alquilada: true },
-    { id: 90, titulo: "Sin perdón", director: "Clint Eastwood", año: 1992, genero: "Western", alquilada: false },
-
-    { id: 91, titulo: "Oppenheimer", director: "Christopher Nolan", año: 2023, genero: "Drama", alquilada: true },
-    { id: 92, titulo: "Barbie", director: "Greta Gerwig", año: 2023, genero: "Comedia", alquilada: false },
-    { id: 93, titulo: "Parásitos", director: "Bong Joon-ho", año: 2019, genero: "Drama", alquilada: true },
-    { id: 94, titulo: "Jumanji", director: "Joe Johnston", año: 1995, genero: "Aventura", alquilada: false },
-    { id: 95, titulo: "Zootrópolis", director: "Byron Howard, Rich Moore", año: 2016, genero: "Animación", alquilada: true },
-    { id: 96, titulo: "Piratas del Caribe: En el fin del mundo", director: "Gore Verbinski", año: 2007, genero: "Aventura", alquilada: false },
-    { id: 97, titulo: "Los juegos del hambre", director: "Gary Ross", año: 2012, genero: "Ciencia ficción", alquilada: true },
-    { id: 98, titulo: "Crepúsculo", director: "Catherine Hardwicke", año: 2008, genero: "Romance", alquilada: false },
-    { id: 99, titulo: "Los Vengadores", director: "Joss Whedon", año: 2012, genero: "Acción", alquilada: true },
-    { id: 100, titulo: "Star Wars: Una nueva esperanza", director: "George Lucas", año: 1977, genero: "Ciencia ficción", alquilada: false }*/
   ];
 
   // Objeto modelo para enlazar con el formulario
@@ -156,46 +105,6 @@ export class HomePage implements OnInit, AfterViewInit {
     imagen: ''
   };
 
-  async agregarPelicula() {
-    const tieneGenero = Array.isArray(this.nuevaPelicula.genero)
-      ? this.nuevaPelicula.genero.length > 0
-      : !!this.nuevaPelicula.genero;
-
-    // Exigimos que el usuario haya rellenado título, año y género
-    if (!this.nuevaPelicula.titulo.trim() || !this.nuevaPelicula.anio || !this.nuevaPelicula.genero) {
-      return;
-    }
-
-    const peliculaACrear: Pelicula = {
-      id: Date.now(),
-      titulo: this.nuevaPelicula.titulo.trim(),
-      director: this.nuevaPelicula.director.trim() || 'Desconocido',
-      año: Number(this.nuevaPelicula.anio),
-      genero: this.nuevaPelicula.genero,
-      alquilada: this.nuevaPelicula.alquilada,
-      imagen: this.nuevaPelicula.imagen?.trim() || 'https://placehold.co/600x900/1e293b/f59e0b?text=Sin+Portada'
-    };
-
-    // Insertamos la nueva película al principio del catálogo
-    this.listaDePeliculas.unshift(peliculaACrear);
-
-    // Mostramos Toast de confirmación
-    await this.mostrarToast(`"${peliculaACrear.titulo}" añadida al catálogo`);
-
-    // Vaciamos todo el formulario de nuevo tras guardar
-    this.nuevaPelicula = {
-      id: 0,
-      titulo: '',
-      director: '',
-      anio: null,
-      genero: '',
-      alquilada: false,
-      imagen: ''
-    };
-
-    this.cdr.detectChanges();
-  }
-
   constructor(
     private toastController: ToastController,
     private alertController: AlertController,
@@ -203,8 +112,6 @@ export class HomePage implements OnInit, AfterViewInit {
     private animationCtrl: AnimationController,
     private cdr: ChangeDetectorRef
   ) {
-
-    // Registramos el icono de ajustes que vamos a usar en la vista
     addIcons({ settingsOutline, filmOutline });
   }
 
@@ -214,10 +121,10 @@ export class HomePage implements OnInit, AfterViewInit {
       .addElement(this.btnAnadir.nativeElement)
       .duration(700)
       .easing('ease-out')
-      .fromTo('transform', 'transtaleY(30px)', 'translateY(0px)')
+      .fromTo('transform', 'translateY(30px)', 'translateY(0px)')
       .fromTo('opacity', '0', '1');
 
-      animacionBoton.play();
+    animacionBoton.play();
   }
 
   ngOnInit(): void {
@@ -225,7 +132,6 @@ export class HomePage implements OnInit, AfterViewInit {
       this.cargando = false;
       this.cdr.detectChanges();
 
-      //Animacion de entrada
       if (this.catalogoGrid) {
         const animacionCatalogo: Animation = this.animationCtrl
           .create()
@@ -235,9 +141,64 @@ export class HomePage implements OnInit, AfterViewInit {
           .fromTo('transform', 'translateY(25px)', 'translateY(0px)')
           .fromTo('opacity', '0', '1');
 
-          animacionCatalogo.play();
+        animacionCatalogo.play();
       }
     }, 2000);
+  }
+
+  async agregarPelicula() {
+    const tieneGenero = Array.isArray(this.nuevaPelicula.genero)
+      ? this.nuevaPelicula.genero.length > 0
+      : !!this.nuevaPelicula.genero;
+
+    if (!this.nuevaPelicula.titulo.trim() || !this.nuevaPelicula.anio || !tieneGenero) {
+      return;
+    }
+
+    const alert = await this.alertController.create({
+      header: 'Confirmar guardado',
+      message: `¿Quieres añadir "${this.nuevaPelicula.titulo.trim()}" al catálogo?`,
+      buttons: [
+        {
+          text: 'Cancelar',
+          role: 'cancel'
+        },
+        {
+          text: 'Aceptar',
+          role: 'confirm',
+          handler: async () => {
+            const peliculaACrear: Pelicula = {
+              id: Date.now(),
+              titulo: this.nuevaPelicula.titulo.trim(),
+              director: this.nuevaPelicula.director.trim() || 'Desconocido',
+              año: Number(this.nuevaPelicula.anio),
+              genero: Array.isArray(this.nuevaPelicula.genero)
+                ? this.nuevaPelicula.genero.join(', ')
+                : this.nuevaPelicula.genero,
+              alquilada: this.nuevaPelicula.alquilada,
+              imagen: this.nuevaPelicula.imagen?.trim() || 'https://placehold.co/600x900/1e293b/f59e0b?text=Sin+Portada'
+            };
+
+            this.listaDePeliculas.unshift(peliculaACrear);
+            await this.mostrarToast(`"${peliculaACrear.titulo}" añadida al catálogo`);
+
+            this.nuevaPelicula = {
+              id: 0,
+              titulo: '',
+              director: '',
+              anio: null,
+              genero: '',
+              alquilada: false,
+              imagen: ''
+            };
+
+            this.cdr.detectChanges();
+          }
+        }
+      ]
+    });
+
+    await alert.present();
   }
 
   async mostrarToast(mensaje: string, color: string = 'success') {
