@@ -147,7 +147,7 @@
         
         <app-pelicula-item 
           [pelicula]="pelicula"
-          (onVerDetalle)="verDetalle($event)"
+          (onVerDetalle)="verDetalle(pelicula)"
           (onBorrar)="confirmarBorrado($event)"
           (onCambiarAlquiler)="alternarAlquilerRapido($event)">
         </app-pelicula-item>

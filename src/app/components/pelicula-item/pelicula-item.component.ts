@@ -19,14 +19,22 @@ export class PeliculaItemComponent  implements OnInit, AfterViewInit, OnDestroy 
   //Eventos de salida hacia HomePage
   @Output() onBorrar = new EventEmitter<Pelicula>();
   @Output() onCambiarAlquiler = new EventEmitter<Pelicula>();
+  @Output() onVerDetalle = new EventEmitter<Pelicula>();
 
   @ViewChild('tarjetaPelicula', { read: ElementRef }) tarjeta!: ElementRef;
   private gesture?: Gesture;
+  private fueArrastre = false;
 
   constructor(
     private gestureCtrl: GestureController,
     private cdr: ChangeDetectorRef
   ) { }
+
+  alHacerClic() {
+    if (!this.fueArrastre) {
+      this.onVerDetalle.emit(this.pelicula);
+    }
+  }
 
   mostrarDetalles(){
     console.log('Datos de la tarea:', this.pelicula);
