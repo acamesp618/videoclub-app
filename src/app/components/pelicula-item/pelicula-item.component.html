@@ -1,5 +1,9 @@
 
-<ion-card #tarjetaPelicula [class.alquilada]="pelicula.alquilada">
+<ion-card 
+  #tarjetaPelicula 
+  [class.alquilada]="pelicula.alquilada"
+  (click)="alHacerClic()"
+  style="cursor: pointer;">
 
   <!-- Imagen de la película -->
   <img
@@ -7,11 +11,12 @@
     [alt]="pelicula.titulo"
     class="portada-pelicula" />
 
-  <ion-item>
+  <ion-item lines="none">
     <ion-checkbox
       color="success"
       slot="start"
-      [checked]="pelicula.alquilada">
+      [checked]="pelicula.alquilada"
+      (click)="$event.stopPropagation()">
     </ion-checkbox>
 
     <ion-label [class.tachado]="pelicula.alquilada">
